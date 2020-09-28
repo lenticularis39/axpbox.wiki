@@ -66,11 +66,10 @@ What telnet port should serial 0 listen? (1-65535) [21264]:
 What program should be started automatically for serial 0? [putty]:
 What arguments should the program use to connect to the serial port? [telnet://localhost:21264]:
 What telnet port should serial 1 listen? (1-65535) [21265]: 
-What program should be started automatically for serial 1? [putty]: 
-What arguments should the program use to connect to the serial port? [telnet://localhost:21265]:
+What program should be started automatically for serial 1? [putty]: none
 ```
 
-Even if you don't want to start any program automatically or don't want a second serial port (which is useless for the installation), leave these options as they are; they will be removed later.
+The first serial port is used as the system console. Using PuTTY for it is probably the best choice, since it handles OpenVMS without glitches. The second one isn't needed - it will be removed later.
 
 ```
 Do you want a floppy controller in your system? (yes,no) [no]:
