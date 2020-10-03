@@ -78,20 +78,7 @@ Do you want a floppy controller in your system? (yes,no) [no]:
 There's no use for the floppy controller.
 
 ```
-Do you want to add any disks to the IDE controller? (none,0.0,0.1,1.0,1.1) [none]:
-```
-
-The IDE controller has a bug that crashes the emulator during OpenVMS installation (see [#3](https://github.com/lenticularis39/axpbox/issues/3)), so don't add it yet (you can switch to it later).
-
-```
-Would you like to add another PCI card to the system? (none,scsi,wide scsi) [none]: scsi
-In what PCI slot would you like to put the sym53c810 card? (0.1,0.2,0.3,0.4,1.1,1.2,1.3,1.4,1.5,1.6) [0.1]: 0.3
-```
-
-Add a Sym53C810 SCSI controller to PCI slot 0.3. This will be used to connect the disk image and the installation media.
-
-```
-Do you want to add any disks to the Sym53C810 controller? (none,0,1,2,3,4,5,6) [none]: 0    
+Do you want to add any disks to the IDE controller? (none,0.0,0.1,1.0,1.1) [none]: 0.0
 How should disk0.0 be emulated? (file,device,ramdisk) [file]: 
 What file should disk0.0 use?: disk.img
 Should disk0.0 be a disk or a cd-rom device? (disk,cd-rom) [disk]: 
@@ -101,26 +88,142 @@ Would you like to set a revision number?:
 Would you like to set a serial number?:
 ```
 
-`disk.img` doesn't exist yet, but it will be created later. Note that the number on the first line (0 here) isn't the number of disks, but rather the slot where the disk goes.
+Add the system disk to the IDE controller (the file will be created later).
 
 ```
-Do you want to add any disks to the Sym53C810 controller? (none,1,2,3,4,5,6) [none]: 4
-How should disk0.4 be emulated? (file,device,ramdisk) [file]: 
-What file should disk0.4 use?: /data/installation-disks/VMS/ALPHA8.4/ALPHA0842L1.ISO
-Should disk0.4 be a disk or a cd-rom device? (disk,cd-rom) [disk]: cd-rom
+Do you want to add any disks to the IDE controller? (none,0.1,1.0,1.1) [none]: 0.1
+How should disk0.1 be emulated? (file,device,ramdisk) [file]: 
+What file should disk0.1 use?: /data/installation-disks/VMS/ALPHA8.4/ALPHA0842L1.ISO
+Should disk0.1 be a disk or a cd-rom device? (disk,cd-rom) [disk]: cd-rom
 Would you like to set a disk model number?: 
 Would you like to set a revision number?: 
 Would you like to set a serial number?:
 ```
 
-Change the path to the installation CD-ROM to reflect its location on your machine.
+Add the installation ISO to the IDE controller (adjust the path to the file according to its location on your machine).
+
 
 ```
-Do you want to add any disks to the Sym53C810 controller? (none,1,2,3,5,6) [none]: 
-Would you like to add another PCI card to the system? (none,scsi,wide scsi) [none]: 
+Would you like to add another PCI card to the system? (none,nic,scsi,wide scsi) [none]: 
 Where would you like printer output to go?:
 ```
 
-The configuration file is now generated. You can now open it and make some changes in it:
+The configuration file is now generated (it is saved into the current directory as es40.cfg). You can now open it in your favorite editor and make some changes to it:
+
+```
+sys0 = tsunami
+{
+  memory.bits = 28;
+  rom.srm = "rom/cl67srmrom.exe";
+  rom.decompressed = "rom/decompressed.rom";
+  rom.flash = "rom/flash.rom";
+  rom.dpr = "rom/dpr.rom";
+
+  cpu0 = ev68cb
+  {
+    speed = 800M;
+    icache = true;
+  }
+
+  serial0 = serial
+  {
+    port = 21264;
+    action = "putty telnet://localhost:21264";
+  }
+
+  serial1 = serial
+  {
+    port = 21265;
+    action = "putty telnet://localhost:21265";
+  }
+
+  pci0.15 = ali_ide
+  {
+    disk0.0 = file
+    {
+      file = "disk.img";
+      cdrom = ;
+      read_only = false;
+    }
+
+    disk0.1 = file
+    {
+      file = "/data/installation-disks/VMS/ALPHA8.4/ALPHA0842L1.ISO";
+      cdrom = ;
+      read_only = true;
+    }
+
+  }
+
+  pci0.7 = ali
+  {
+    mouse.enabled = false;
+    vga_console = false;
+  }
+
+  pci0.19 = ali_usb
+  {
+  }
+}
+```
+
+Remove the second serial (it's not needed for the installation and you would have to connect to it for AXPbox to start the emulation) and properly fill the "cd-rom" option values for the IDE drivers (i.e. `false` for the first one and `true` for the second one). At the end, your configuration file should look like this:
+
+```
+sys0 = tsunami
+{
+  memory.bits = 28;
+  rom.srm = "rom/cl67srmrom.exe";
+  rom.decompressed = "rom/decompressed.rom";
+  rom.flash = "rom/flash.rom";
+  rom.dpr = "rom/dpr.rom";
+
+  cpu0 = ev68cb
+  {
+    speed = 800M;
+    icache = true;
+  }
+
+  serial0 = serial
+  {
+    port = 21264;
+    action = "putty telnet://localhost:21264";
+  }
+
+  serial1 = serial
+  {
+    port = 21265;
+    action = "putty telnet://localhost:21265";
+  }
+
+  pci0.15 = ali_ide
+  {
+    disk0.0 = file
+    {
+      file = "disk.img";
+      cdrom = ;
+      read_only = false;
+    }
+
+    disk0.1 = file
+    {
+      file = "/data/installation-disks/VMS/ALPHA8.4/ALPHA0842L1.ISO";
+      cdrom = ;
+      read_only = true;
+    }
+
+  }
+
+  pci0.7 = ali
+  {
+    mouse.enabled = false;
+    vga_console = false;
+  }
+
+  pci0.19 = ali_usb
+  {
+  }
+}
+```
 
 _TODO_
