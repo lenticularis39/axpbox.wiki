@@ -1,4 +1,4 @@
-Since AXPbox is still quite buggy and even installing the only operating system that works, OpenVMS, is tricky, here is a guide with some tips on how to complete the installation successfully.
+Since AXPbox is still quite buggy and even installing the only operating system that works, OpenVMS, can be quite tricky, here is a guide for Linux users with some tips on how to complete the installation successfully. If you have some experience with installing OpenVMS, you can skip the section "Installing OpenVMS" and the following ones.
 
 ## Obtaining the OpenVMS installation media
 
@@ -218,6 +218,189 @@ sys0 = tsunami
   {
   }
 }
+```
+
+## Creating the disk image and downloading the ROM image
+
+Now you need the disk image to which OpenVMS will be installed:
+
+```
+$ truncate -s 5G disk.img
+```
+
+Then the SRM has to be downloaded from the internet and saved to the path specified in the configuration file:
+
+```
+$ mkdir rom && cd rom
+$ wget http://80.211.96.38/s/inc/downloads/es40-srmon/cl67srmrom.exe
+$ cd ..
+```
+
+## Installing OpenVMS
+
+Start the virtual machine:
+
+```
+$ axpbox run
+```
+
+Some output will appear in the terminal and a PuTTY window with the serial console should open, showing the SRM loading. After it finishes checking the system, the firmware prompt should appear:
+
+```
+AlphaServer ES40 Console V7.3-1, built on Feb 27 2007 at 12:57:47
+P00>>>
+```
+
+Here you can run various commands, for example show the devices:
+
+```
+P00>>>show device
+dqa0.0.0.15.0              DQA0                       disk.img
+dqa1.1.0.15.0              DQA1               ALPHA084 2L1.ISO
+dva0.0.0.1000.0            DVA0
+```
+
+You can see that the drive with the installation CD is called `DQA1`. Now boot from it and wait until the OpenVMS installation menu appears (if you use the HP version, you also have to enter the time and date before it):
+
+```
+P00>>>boot dqa1
+(boot dqa1.1.0.15.0 -flags 0)
+block 0 of dqa1.1.0.15.0 is a valid boot block
+reading 1230 blocks from dqa1.1.0.15.0
+bootstrap code read in
+base = 200000, image_start = 0, image_bytes = 99c00(629760)
+initializing HWRPB at 2000
+initializing page table at ff56000
+initializing machine state
+setting affinity to the primary CPU
+jumping to bootstrap code
+
+
+    OpenVMS (TM) Alpha Operating System, Version V8.4-2L1
+                    Copyright 2016 VMS Software, Inc.
+
+
+
+
+
+    Installing required known files...
+
+    Configuring devices...
+
+
+
+    ****************************************************************
+
+    You can install or upgrade the OpenVMS ALPHA operating system
+    or you can install or upgrade layered products that are included
+    on the OpenVMS ALPHA distribution media (CD/DVD).
+
+    You can also execute DCL commands and procedures to perform
+    "standalone" tasks, such as backing up the system disk.
+
+    Please choose one of the following:
+
+        1)  Upgrade, install or reconfigure OpenVMS ALPHA Version V8.4-2L1
+        2)  Display layered products that this procedure can install
+        3)  Install or upgrade layered products
+        4)  Show installed products
+        5)  Reconfigure installed products
+        6)  Remove installed products
+        7)  Find, Install or Undo patches; Show or Delete Recovery Data
+        8)  Execute DCL commands and procedures
+        9)  Shut down this system
+
+Enter CHOICE or ? for help: (1/2/3/4/5/6/7/8/9/?)
+```
+
+Enter 1 to start the installation. A message with patch notes may appear before the next prompt. :
+
+```
+Enter CHOICE or ? for help: (1/2/3/4/5/6/7/8/9/?) 1
+...
+Do you want to INITIALIZE or to PRESERVE? [PRESERVE]
+```
+
+Since we're doing a new installation, we want to initialize the hard drive. As you have seen in the SRM prompt, the hard drive's device name is `DQA0`:
+
+```
+Do you want to INITIALIZE or to PRESERVE? [PRESERVE] INITIALIZE
+
+
+    You must enter the device name for the target disk on which
+    OpenVMS ALPHA will be installed.
+
+Enter device name for target disk: (? for choices) DQA0
+
+Enter volume label for target system disk: [ALPHASYS]
+
+    The target system disk can be initialized with On-Disk Structure
+    Level 2 (ODS-2) or Level 5 (ODS-5).  (? for more information)
+
+Do you want to initialize with ODS-2 or ODS-5? (2/5/?)
+```
+
+ODS-5 supports longer file names, and unless you want to mount the disk in a OpenVMS VAX system, it should be the better choice.
+
+```
+Do you want to initialize with ODS-2 or ODS-5? (2/5/?) 5
+
+Do you want to enable hard links? (Yes/No/?) Yes
+
+
+    You have chosen to install OpenVMS ALPHA on a new disk.
+
+    The target system disk, DQA0:, will be initialized
+    with structure level 5 (ODS-5).
+    Hard links WILL be enabled.
+    The disk will be labeled ALPHASYS.
+    Any data currently on the target system disk will be lost.
+
+Is this OK? (Yes/No) Yes
+
+    Initializing and mounting target....
+
+    Creating page and swap files....
+```
+
+Now some standard questions regarding your system configuration follow - there's no need to describe them in detail here. A question whether to register PAKs now follows:
+
+```
+...
+    If you have Product Authorization Keys (PAKs) to register,
+    you can register them now.
+
+Do you want to register any Product Authorization Keys? (Yes/No) [Yes]
+```
+
+You can register the PAKs later, and if you have a hobbyist license, it's easier to it that way:
+
+```
+Do you want to register any Product Authorization Keys? (Yes/No) [Yes] No
+```
+
+After this, a few questions on extra software follow. Then you'll enter the configuration phase and next, you are asked a final question before the execution phase starts. Here you need to wait a while after the installation completes. If you get an access violation error during the execution phase, restart the installation and try again (the error is random - repeat it until it doesn't happen); if you get it after it, you can safely continue with booting the virtual machine from the hard drive.
+
+```
+Do you want to review the options? [NO]
+
+Execution phase starting ...
+
+The following products will be installed to destinations:
+    VSI AXPVMS AVAIL_MAN_BASE V8.4-2L1     DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS CDSA V2.4-320A              DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS DWMOTIF V1.7-F              DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS DWMOTIF_SUPPORT V8.4-2L1    DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS HPBINARYCHECKER V1.1-A      DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS KERBEROS V3.1-152A          DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS OPENVMS V8.4-2L1            DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS SSL V1.4-502A               DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS SSL1 V1.0-2JA               DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS TCPIP V5.7-13ECO5F          DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS TDC_RT V2.3-1220            DISK$ALPHASYS:[VMS$COMMON.]
+    VSI AXPVMS VMS V8.4-2L1                DISK$ALPHASYS:[VMS$COMMON.]
+
+Portion done: 0%
 ```
 
 _TODO_
