@@ -190,25 +190,19 @@ sys0 = tsunami
     action = "putty telnet://localhost:21264";
   }
 
-  serial1 = serial
-  {
-    port = 21265;
-    action = "putty telnet://localhost:21265";
-  }
-
   pci0.15 = ali_ide
   {
     disk0.0 = file
     {
       file = "disk.img";
-      cdrom = ;
+      cdrom = false;
       read_only = false;
     }
 
     disk0.1 = file
     {
       file = "/data/installation-disks/VMS/ALPHA8.4/ALPHA0842L1.ISO";
-      cdrom = ;
+      cdrom = true;
       read_only = true;
     }
 
