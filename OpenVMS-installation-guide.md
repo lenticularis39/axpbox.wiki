@@ -421,4 +421,62 @@ as input
 Terminating is strongly recommended.  Do you want to terminate? [YES] NO
 ```
 
-This is not unique to AXPbox, it happens in AlphaVM, too - just ignore it.
+This is not unique to AXPbox, it happens in AlphaVM, too - just ignore it. When the installation is finished, you'll get the same menu as in the beginning (possibly after pressing Enter a few times).
+
+```
+Portion done: 0%...10%...20%...30%...40%...50%...60%...70%...80%...90%
+%PCSI-I-PRCOUTPUT, output from subprocess follows ...
+% - Execute SYS$MANAGER:TCPIP$CONFIG.COM to proceed with configuration of
+%   HP TCP/IP Services for OpenVMS.
+%
+Portion done: 100%
+...
+    The installation is now complete.
+
+    When the newly installed system is first booted, a special
+    startup procedure will be run.  This procedure will:
+
+        o  Configure the system for standalone or OpenVMS Cluster operation.
+        o  Run AUTOGEN to set system parameters.
+        o  Reboot the system with the newly set parameters.
+
+
+    You may shut down now or continue with other operations.
+
+
+  Process AXPVMS_INSTALL logged out at  3-OCT-2020 18:49:46.21
+
+Press Return to continue...
+
+    ****************************************************************
+
+    You can install or upgrade the OpenVMS ALPHA operating system
+    or you can install or upgrade layered products that are included
+    on the OpenVMS ALPHA distribution media (CD/DVD).
+
+    You can also execute DCL commands and procedures to perform
+    "standalone" tasks, such as backing up the system disk.
+
+    Please choose one of the following:
+
+        1)  Upgrade, install or reconfigure OpenVMS ALPHA Version V8.4-2L1
+        2)  Display layered products that this procedure can install
+        3)  Install or upgrade layered products
+        4)  Show installed products
+        5)  Reconfigure installed products
+        6)  Remove installed products
+        7)  Find, Install or Undo patches; Show or Delete Recovery Data
+        8)  Execute DCL commands and procedures
+        9)  Shut down this system
+
+Enter CHOICE or ? for help: (1/2/3/4/5/6/7/8/9/?)
+```
+
+Now shut down the system:
+
+```
+Enter CHOICE or ? for help: (1/2/3/4/5/6/7/8/9/?) 9
+
+    Shutting down the system
+
+```
