@@ -403,4 +403,22 @@ The following products will be installed to destinations:
 Portion done: 0%
 ```
 
-_TODO_
+If you are installing the VSI version, you may get this error:
+
+```
+Portion done: 0%...10%
+
+%PCSI-E-OPENOUT, error opening DISK$ALPHASYS:[VMS$COMMON.][SYSHLP]HELPLIB.HLB; a
+s output
+-RMS-E-FNF, file not found
+%PCSI-E-OPFAILED, operation failed
+Terminating is strongly recommended.  Do you want to terminate? [YES] NO
+
+%PCSI-E-OPENIN, error opening DISK$ALPHASYS:[VMS$COMMON.][SYSLIB]DCLTABLES.EXE;
+as input
+-RMS-E-FNF, file not found
+%PCSI-E-OPFAILED, operation failed
+Terminating is strongly recommended.  Do you want to terminate? [YES] NO
+```
+
+This is not unique to AXPbox, it happens in AlphaVM, too - just ignore it.
