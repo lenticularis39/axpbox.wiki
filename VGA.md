@@ -29,7 +29,7 @@ After the configuration mentioned above VGA should work for you. Don't worry abo
 ## OS support
 
 
-The SRM console and Tru64 UNIX are both known to detect and use the adapter correctly, the latter one also can start (guest) X11, but it's not known whether it actually works (it changes resolution to 4:3 correctly, but displays at a black screen - more investigation is needing).
+The SRM console and Tru64 UNIX are both known to detect and use the adapter correctly, the latter one also can start (guest) X11, but it's not known whether it actually works (it changes resolution to 4:3 correctly, but stays at a black screen - more investigation is needing).
 
 ## Pictures
 
