@@ -9,4 +9,5 @@ Support of guest operating systems is quite limited. You can find the results of
 | Tru64 UNIX 5.1B | boots, doesn't install | The installation CD boots using the SCSI controller - hard drive is detected correctly, but it panics on a FS related error during installation. Experiments can be done in the installation environment shell. |
 | OSF/1 1.3a | doesn't boot | CPU/system type not supported; maybe reporting an older system to bypass the check or using a patched kernel would get further |
 | OSF/1 2.0b | doesn't boot | Same as above. |
+| Debian 5.0 lenny | doesn't boot | Hangs on boot. |
 | Windows NT | untested | Requires a different PALcode. |
