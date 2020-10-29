@@ -10,4 +10,4 @@ Support of guest operating systems is quite limited. You can find the results of
 | OSF/1 1.3a | doesn't boot | CPU/system type not supported; maybe reporting an older system to bypass the check or using a patched kernel would get further |
 | OSF/1 2.0b | doesn't boot | Same as above. |
 | Debian 5.0 lenny | doesn't boot | Hangs on boot. |
-| Windows NT | untested | Requires a different PALcode. |
+| Windows NT | untested | Requires ARC firmware instead of SRM. This is included in the ES40 ROM, but doesn't work on AXPbox yet. |
