@@ -55,10 +55,16 @@ How many CPU's do you want in the system? (1-4) [1]:
 One CPU is enough for the installation - running with more can be buggy.
 
 ```
-Do you want the ICACHE on the CPU's enabled? (yes,no) [no]: yes
+Do you want the ICACHE on the CPU's enabled? (yes,no) [no]: no
 ```
 
-icache tends to work well, therefore you can safely enable it.
+OpenVMS doesn't require the use of icache.
+
+```
+Do you want to skip memtest on SRM start? (yes,no) [no]: yes
+```
+
+This is a hack that skips the memtest part of the boot process. It should work with this setup.
 
 ```
 What should the reported speed of the CPU's be in MHz? (10-1250) [800]: 
