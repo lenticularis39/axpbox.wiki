@@ -1,4 +1,4 @@
-Since AXPbox is still quite buggy and even installing the only operating system that works, OpenVMS, can be quite tricky, here is a guide for Linux users with some tips on how to complete the installation successfully. If you have some experience with installing OpenVMS, you can skip the section "Installing OpenVMS" and the following ones.
+Here is a guide for Linux users with some tips on how to install OpenVMS successfully. If you have some experience with installing OpenVMS, you can skip the section "Installing OpenVMS" and the following ones.
 
 ## Obtaining the OpenVMS installation media
 
@@ -148,14 +148,14 @@ sys0 = tsunami
     disk0.0 = file
     {
       file = "disk.img";
-      cdrom = ;
+      cdrom = false;
       read_only = false;
     }
 
     disk0.1 = file
     {
       file = "/data/installation-disks/VMS/ALPHA8.4/ALPHA0842L1.ISO";
-      cdrom = ;
+      cdrom = true;
       read_only = true;
     }
 
@@ -173,7 +173,7 @@ sys0 = tsunami
 }
 ```
 
-Remove the second serial (it's not needed for the installation and you would have to connect to it for AXPbox to start the emulation) and properly fill the "cd-rom" option values for the IDE drivers (i.e. `false` for the first one and `true` for the second one). At the end, your configuration file should look like this:
+Remove the second serial (it's not needed for the installation and you would have to connect to it for AXPbox to start the emulation). At the end, your configuration file should look like this:
 
 ```
 sys0 = tsunami
