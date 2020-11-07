@@ -1,22 +1,24 @@
 # Networking with OpenVMS inside AXPbox
 
 This guide will show you how to setup networking inside AXPbox with OpenVMS.
-Due to how the  emulator works, it requires a rather special setup if you run
-on Linux and have only 1 network interface. The guide has a few parts, we'll
+Due to how the emulator works, it requires a rather special setup if you run
+on Linux and have only one network interface. The guide has a few parts, we'll
 start off with a bit more detail on why this special setup is required and how
 to configure it, then we'll do the actual  network setup inside OpenVMS. 
 
-I assume you have compiled AXPbox and have installed OpenVMS inside it.
+We assume you have compiled AXPbox and have installed OpenVMS inside it.
 
-- [This wiki has a guide to install OpenVMS][4]
-- I wrote an article covering compilation and setup, including networking,
-on [my own site as well][3].
+- This wiki has [a guide on how to install OpenVMS][4]
+- There is an article covering compilation and setup, including networking,
+on [Remy's blog][3].
 
-The first 2 topics of this guide are the AXPbox configuration and the  OpenVMS
+The first two topics of this guide are the AXPbox configuration and the OpenVMS
 setup. These are the same, regardless of the networking setup you have. If you
-are on Linux and have 1 NIC, **you need to read the  Virtualbox setup first**.
-If you have multiple NIC's or use Windows, you can skip the entire virtualbox 
-setup.** 
+are on Linux and have 1 NIC, you should read the VirtualBox setup first (see below)
+if you want guest-to-host communication to work. Also in some cases networking doesn't
+work on a specific kind of interface (e.g. wireless) - if that happens, you may also
+get around the issue by using a VirtualBox setup. If you have multiple NICs or use Windows, 
+this shouldn't be needed.
 
 # AXPbox configuration file
 
@@ -29,11 +31,11 @@ Inside `es40.cfg` you need to configure your interface:
     }
 
 The `MAC` parameter is optional, but if you are running multiple AXPbox
-instances to play with clustering, I recommend you change it to something
+instances to play with clustering, we recommend you change it to something
 other than the default. Change `en0ps3` to your network adapter, you can find
 it with the `ifconfig` or `ip addr` command.
 
-On modern linux, you need to give the emulator special permissions for
+On modern Linux systems, you need to give the emulator special permissions for
 networking:
 
     sudo setcap cap_net_raw,cap_net_bind_service=+eip ./axpbox
@@ -55,7 +57,7 @@ the gateway will be  `10.0.2.2` and DNS is `8.8.8.8`. In the below commands,
 replace those for your network.
 
 On VSI OpenVMS the output is a bit different than on HP OpenVMS the first
-time, you should be able to  follow along with both. First is a warning that
+time, you should be able to follow along with both. First is a warning that
 not everything is setup yet:
 
             TCP/IP Network Configuration Procedure
@@ -213,7 +215,6 @@ Enter the hostname of your gateway, or it's IP address:
 
     Enter your Default Gateway host name or address: 10.0.0.1
 
-
 You'll be back in the previous menu. Select `4` for the DNS resolver configuration:
 
     BIND RESOLVER Configuration
@@ -326,18 +327,18 @@ Yay! You can view the current information with `tcpip show`, a few examples:
     AH    10.0.2.25                             10.0.2.25
     AH    127.0.0.1                             127.0.0.1
 
-In [the guide over here][3] I also cover automatically starting networking at boot, setup of different services (SSH, telnet, FTP) and 
-the installation of a few network utilities like `curl`.
+In [Remy's guide][3] automatically starting networking at boot, setup of different services (SSH, telnet, FTP) and 
+the installation of a few network utilities like `curl` is also covered, so you may follow that if you want advice
+on getting some services running.
 
 # Linux, libpcap and a bit more detail
 
-It took me a long time and [help from Tomas][5] to  figure out what was happening and why. A short summary is
-that AXPbox uses `libpcap` to emulate networking. On Linux, packets made by
-axpbox, are not received by the host system. That means, that if you run
+AXPbox uses `libpcap` to emulate networking. On Linux, packets made by
+AXPbox are not received by the host system. This means that if you run
 AXPbox on your desktop, your desktop will not be able to communicate with
 AXPbox, but other systems on the network will be. This issue can be resolved
-by using 2 network interfaces on your host system (one for axpbox and one for
-regular networking)  or by a virtualbox setup which we'll explain further.
+by using 2 network interfaces on your host system (one for AXPbox and one for
+regular networking) or by a VirtualBox setup which we'll explain further.
 
 This [issue][7] is documented by SIMH, they have the same setup for networking
 (although, simh also support tun/tap and vde, which do not suffer from this
@@ -359,75 +360,58 @@ And in the [SIMH FAQ PDF][6]:
 VAX  over Ethernet; why?
 
 > The network stacks on these systems don’t naturally receive packets which are 
-transmitted with the pcap_sendpacket API...
+transmitted with the pcap_sendpacket API.
 
-I also had issues with bridged network adapters. I'm used to creating a bridge
-for when using KVM virtual machines, and giving each VM it's own `tapX`
-interface, they can access the network directly that way. 
+There may also be issues with bridged interfaces. 
 
 Because of the above, if you want to use networking (which you probably will,
-it's awesome to play with clustering) and have only 1 NIC in your PC,  I
+it's awesome to play with clustering) and have only 1 NIC in your PC, we
 recommend you use a virtual machine with two separate network adapters. In
-this guide I'm using Ubuntu 20.04 on my desktop, which runs Virtualbox (I
-choose that over KVM for ease of use in this guide). 
+VirtualBox on Ubuntu 20.04 is used. (If you use libvirt, which adds the host
+to its NAT network, you can just use the default network interface and it
+should work fine; if not, follow the steps below to set up a VirtualBox VM).
 
-Virtualbox has a Debian 10 virtual machine with 2 virtual network adapters,
-the first is in the virtualbox `NAT` network, that one will be used by
-OpenVMS, the second is bridged into my own LAN, that one is used to SSH into
-the Debian VM from Ubuntu. 
+The Debian 10 virtual machine with has two virtual network adapters,
+the first is in the VirtualBox `NAT` network (that one will be used by
+OpenVMS), the second is bridged into the host network (that one is used to SSH into
+the Debian VM from Ubuntu).
 
-This Debian 10 virtual machine runs AXPbox, so it's a bit of virtual machine 
+This Debian 10 VM runs AXPbox, so it's a bit of virtual machine 
 inception going on. Have your spinning top ready.
 
-OpenVMS inside AXPbox can connect to the internet, and via virtualbox you  can
-create port forwards back into OpenVMS. That will be explained later on in the
-network section, including screenshots.   
+OpenVMS inside AXPbox can connect to the internet, and via VirtualBox you can
+create port forwards back into OpenVMS (this is not needed with libvirt).
+That will be explained later on in the network section, including screenshots.   
 
-I had issues with 2 bridges interfaces, OpenVMS couldn't connect to my router
-and my host PC couldn't connect to OpenVMS, but Tomas has had  that setup
-working with KVM, so that might work, but for the sake of a reproducible
-tutorial, I'll be focusing on this Virtualbox `NAT` setup.
+# VirtualBox Port Forward
 
-When I plugged in a USB NIC adapter and configured AXPbox to use that,
-connectivity worked as expected. If you have multiple separate network cards
-in your PC, you don't need the VM setup.
-
-I'm unsure if using your wireless and wired network (in a laptop for example)
-works, I have not tried that.
-
-If you're comfortable with KVM you can do that as well, the network setup
-should be  easy enough with the theory and explanation above.
-
-
-# Virtualbox Port Forward
-
-**Important: if you have multiple NIC's you can skip the entire virtualbox 
+**Important: if you have multiple NICs you can skip the entire VirtualBox 
 setup.** 
 
-If you've got the same setup as I have, Virtualbox Debian 10 VM with 2 NIC's,
+Now when you have a VM set up with two NICs,
 you need to setup a port forward to be able to reach OpenVMS. OpenVMS can
 connect to the outside world via NAT, but you cannot get in. Just like your
 home router allows all your devices to access the internet, but blocks the
-internet from accessing your  devices unless you open a port.
+internet from accessing your devices unless you open a port.
 
-Open up the preferences pane in Virtualbox for the Debian VM, go to the
-networking page and select the  NAT adapter tab. Click Advanced, then Port
+Open up the preferences pane in VirtualBox for the Debian VM, go to the
+networking page and select the NAT adapter tab. Click Advanced, then Port
 Forwarding and enter the following, as the image below shows:
 
-![virtualbox port forward][18]
+![VirtualBox port forwarding][18]
 
 - Enter port 2323 as Host port, and 23 as guest port for telnet.
 - Enter port 2222 as Host port, and 22 as guest port for SSH.
 
-For both lines, enter the NAT OpenVMS IP, in my case, `10.0.2.20`. 
+For both lines, enter the NAT OpenVMS IP, in my case,`10.0.2.20`. 
 
 You can now connect to localhost (or the Debian VM IP) with those ports to
 reach OpenVMS:
 
     telnet 10.0.0.8 2323 # 10.0.0.8 is my Debian VM IP
 
-Do note that you have to setup the services, which we'll do in the next
-section. Here's a picture of my HP OpenVMS telnet login:
+Do note that you have to setup the services (see the link to Remy's blog post
+above for that).
 
 ![telnet login][19]
 
