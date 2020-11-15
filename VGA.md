@@ -42,3 +42,11 @@ The SRM console and Tru64 UNIX are both known to detect and use the Cirrus adapt
 ### Tru64 console
 
 ![Tru64 UNIX VGA console](https://i.ibb.co/gS5WVN0/Sn-mek-z-2020-10-29-18-03-31.png)
+
+### SRM console (OpenVMS bootup)
+
+![SRM console](https://i.ibb.co/6mCnXhf/Sn-mek-z-2020-11-15-19-42-14.png)
+
+### OpenVMS operator console
+
+![OpenVMS operator console](https://i.ibb.co/d0C6nFK/Sn-mek-z-2020-11-15-19-42-56.png)
