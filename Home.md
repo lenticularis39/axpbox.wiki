@@ -38,7 +38,7 @@ C++ functions are preferred over C style functions when contributing. (e.g. `std
 
 ## Rebase vs merge?
 
-- If you want to pull in the current master branch in your working branch, please rebase for the sake of keeping the commit history clean.
+- If you want to pull in the current master branch in your working branch, please rebase for the sake of keeping the commit history clean. [Here is an article explaining how to rebase vs merge](https://blog.verslu.is/git/git-rebase/)
 - Pull requests will most often be merged in main.
 
 ## Code style
