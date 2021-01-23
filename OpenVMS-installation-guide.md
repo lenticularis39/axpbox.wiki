@@ -10,6 +10,7 @@ Alternatively if you have the `ALPHA084.ISO` from the now concluded HPE Hobbyist
 
 ## Building AXPbox
 
+Pre-built releases are provided here: https://github.com/lenticularis39/axpbox/releases - but compiling yourself is recomended to get the latest code and features. 
 If you haven't build AXPbox already, we recommend you compiling with Clang for better performance. Also install SDL if you want to use the emulated Cirrus VGA adapter and libpcap if you want to use networking before building. Then you can configure and build AXPbox similarly to this:
 
 ```
@@ -17,6 +18,11 @@ $ mkdir build && cd build
 $ cmake .. -DCMAKE_BUILD_TYPE="Release" -DCMAKE_C_COMPILER="clang" -DCMAKE_CXX_COMPILER="clang++" -DCMAKE_CXX_FLAGS="-O3 -march=native"
 $ make -j$(($(nproc) + 1))
 ```
+
+On Windows you can use Visual Studio, but you must select the Visual Studio Cmake generator instead of Ninja (the default):
+
+![image](https://user-images.githubusercontent.com/1927494/104117418-6f398980-5321-11eb-8b89-7bd6003f4a20.png)
+
 
 ## Configuring AXPbox
 
