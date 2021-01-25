@@ -492,3 +492,9 @@ Enter CHOICE or ? for help: (1/2/3/4/5/6/7/8/9/?) 9
     Shutting down the system
 
 ```
+
+## Registering license PAKs
+
+To use OpenVMS without limitations you have to register your license PAKs. Since you don't have access to TCP/IP services at this point because of the missing license, you have to use another method for transferring the keys to the VM
+
+(WIP)
