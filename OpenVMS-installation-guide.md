@@ -495,6 +495,19 @@ Enter CHOICE or ? for help: (1/2/3/4/5/6/7/8/9/?) 9
 
 ## Registering license PAKs
 
-To use OpenVMS without limitations you have to register your license PAKs. Since you don't have access to TCP/IP services at this point because of the missing license, you have to use another method for transferring the keys to the VM
+To use OpenVMS without limitations you have to register your license PAKs. Since you don't have access to TCP/IP services at this point because of the missing license, you have to use another method for transferring the keys to the VM. It's possible to copy and paste the license file with some effort, but as of now it's buggy (probably something in serial/telnet implementation), so we recommend you create an ISO, assign it to the VM, mount it, copy the license file to the hard drive, set the correct file format and execute the file:
+
+```
+mount over/id=dqa1
+copy dqa1:[0,0]license.com []
+set file license.com/attribute=(rfm:STM)
+@license.com
+```
+
+After the PAKs are loaded, you can delete the file:
+
+```
+delete license.com;1
+```
 
 (WIP)
