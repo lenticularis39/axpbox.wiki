@@ -495,14 +495,54 @@ Enter CHOICE or ? for help: (1/2/3/4/5/6/7/8/9/?) 9
 
 ## Registering license PAKs
 
-To use OpenVMS without limitations you have to register your license PAKs. Since you don't have access to TCP/IP services at this point because of the missing license, you have to use another method for transferring the keys to the VM. It's possible to copy and paste the license file with some effort, but as of now it's buggy (probably something in serial/telnet implementation), so we recommend you create an ISO, assign it to the VM, mount it, copy the license file to the hard drive, set the correct file format and execute the file:
+To use OpenVMS without limitations you have to register your license PAKs. Since you don't have access to TCP/IP services at this point because of the missing license, you have to use another method for transferring the keys to the VM. It's possible to copy and paste the license file with some effort, but as of now it's buggy (probably something in serial/telnet implementation), so we recommend you create an ISO, assign it to the VM, mount it, copy the license file to the hard drive, set the correct file format and execute the file.
+
+If you use linux, you can create an ISO on the command line with `genisoimage`:
 
 ```
-mount over/id=dqa1
+# create a folder for the script
+mkdir license
+# copy the license script into that folder
+cp ALPHA_COMMUNITY_LICENSE_PAK_SEP_2020.COM license
+# generate an ISO of that folder
+genisoimage -V license -o license.iso license
+```
+
+Output:
+
+```
+Total translation table size: 0
+Total rockridge attributes bytes: 0
+Total directory bytes: 0
+Path table size(bytes): 10
+Max brk space used 0
+175 extents written (0 MB)
+```
+
+In AXPbox, add the image to the config file (`es40.cfg`):
+
+```
+  pci0.15 = ali_ide // or pci0.3 = sym53c810 
+  {
+       disk0.1 = file
+       {
+         file          = "license.iso";
+         read_only     = true;
+         cdrom         = true;
+       }
+  }
+```
+
+
+In OpenVMS, 
+
+```
+mount over/id=dqa1 
 copy dqa1:[0,0]license.com []
 set file license.com/attribute=(rfm:STM)
 @license.com
 ```
+(Or mount `dka100` if you use SCSI instead of IDE)
 
 After the PAKs are loaded, you can delete the file:
 
