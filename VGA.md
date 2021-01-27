@@ -1,4 +1,6 @@
-The emulator features an emulated Cirrus VGA adapter, which can be attached to either an SDL frontend or an X11 frontend (the second one being untested). There is also S3 adapter emulation, which is set up the same way. The frontend is set using a `gui` option in the configuration file (on the top level, i.e. outside the `tsunami` block):
+The emulator features an emulated Cirrus VGA adapter, which can be attached to either an SDL frontend or an X11 frontend (the second one being untested). There is also S3 adapter emulation, which is set up the same way.  VGA graphics must not be confused with running a desktop GUI, you can find how to do that [on this wiki page](https://github.com/lenticularis39/axpbox/wiki/GUI-Desktop-Environment-(CDE))
+
+The frontend is set using a `gui` option in the configuration file (on the top level, i.e. outside the `tsunami` block):
 
 ```
 gui = sdl
