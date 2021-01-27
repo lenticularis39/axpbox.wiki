@@ -5,6 +5,7 @@ Welcome to the axpbox wiki!
 - [AXPbox README](https://github.com/lenticularis39/axpbox/blob/main/README.md)
 - [Installation guide](https://github.com/lenticularis39/axpbox/wiki/OpenVMS-installation-guide)
 - [Networking setup](https://github.com/lenticularis39/axpbox/wiki/OpenVMS-Networking-setup)
+- [Desktop GUI (CDE)](https://github.com/lenticularis39/axpbox/wiki/GUI-Desktop-Environment-(CDE))
 
 # Technical details
 
