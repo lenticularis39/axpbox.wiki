@@ -129,7 +129,7 @@ Before we can install NetBSD, we need to download the ISO file. I'm using the
 latest current ISO because that was what the QEMU article used, 9.2 should
 work just as well.
 
-Check [the following directory][https://nycdn.netbsd.org/pub/NetBSD-daily/HEAD/latest/images/] for the current version of the latest
+Check [the following directory](https://nycdn.netbsd.org/pub/NetBSD-daily/HEAD/latest/images/) for the current version of the latest
 `current` ISO, in my case `NetBSD-9.99.88-alpha.iso`. Download the ISO:
 
     wget -O netbsd.iso https://nycdn.netbsd.org/pub/NetBSD-daily/HEAD/latest/images/NetBSD-9.99.88-alpha.iso
@@ -138,7 +138,7 @@ Note: If the version number changed, the above command will return a 404 error a
 specify the new URL yourself.
 
 More information on how the `current` (development/daily) builds work can be
-found [here][https://www.netbsd.org/releases/current.html] on the NetBSD site.
+found [here](https://www.netbsd.org/releases/current.html) on the NetBSD site.
 
 Once the ISO is downloaded, you can start AXPbox. Make sure you're in
 the same folder as the `es40.cfg` file and the NetBSD ISO. In my case
