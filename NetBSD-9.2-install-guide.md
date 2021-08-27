@@ -240,24 +240,6 @@ Output:
     dva0.0.0.1000.0            DVA0                               
     pka0.7.0.1.0               PKA0                  SCSI Bus ID 7
 
-If you've configured the disk under the IDE controller, the disk names are different:
-
-    P00>>>sho de
-    dqa0.0.0.15.0              DQA0                       disk.img          
-    dqa1.1.0.15.0              DQA1                    netbsd .iso          
-    dva0.0.0.1000.0            DVA0                               
-    ewa0.0.0.4.0               EWA0              08-00-DE-AD-BE-EF
-    pka0.7.0.1.0               PKA0                  SCSI Bus ID 7
-
-I found SCSI disks to be more stable and a bit faster when installing, which is why
-I'm using those. You can try IDE, it should work fine. Mixing the two could result
-in a bug, there is one open in AXPbox regarding copying from an IDE CDROM to a SCSI
-disk.
-
-I was testing with networking when I copied this output, which is why you see
-a network adapter in the output. That turned out not to work, as you might
-have read in the introduction.
-
 
 Enter the command `boot dka100` to boot from the CDROM drive (with the NetBSD iso):
 
@@ -462,8 +444,7 @@ The installer will now format and partition the disk, output looks like this:
             using 10 cylinder groups of 42.80MB, 5479 blks, 10624 inodes.
     .......................................
 
-Select the `Minimal Installation` option. In my case the other ones failed
-with error messages regarding `no space left on device`. The `Install From` 
+Select the `Minimal Installation` option. The `Install From` 
 location is `CD-ROM / DVD`.
 
 The installer will show the progress of the installation:
@@ -478,8 +459,7 @@ The installer will show the progress of the installation:
 Once prompted `Hit ENTER to continue`, do so. The basic installation is complete and you
 can now configure a few options. 
 
-I choose to leave all the options on their default. We're not configuring networking, 
-so no `ssh`. If you want you can set a root password. 
+Leave all the options on their default. If you want you can set a root password. 
 
      Configure the additional items as needed.
 
@@ -555,12 +535,6 @@ Output:
     Boot flags: a
     13164432+233872 [645360+419227]=0xdcb718
 
-
-Yay! NetBSD again. I'm always excited when you reach such a point, like an OS booting. 
-When you think about all the layers of emulation inbetween, it's amazing! 
-
-The output continues:
-
     Entering netbsd at 0xfffffc0000a014b0...
     [   1.0000000] consinit: not using prom console
     [   1.0000000] Copyright (c) 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005,
@@ -628,8 +602,8 @@ The output continues:
     [   3.0787464] kern.module.path=/stand/alpha/9.99.88/modules
     Thu Aug 26 16:13:07 UTC 2021
 
-Because I had exited the emulater a few times without shutting down the operating
-system, it had to do a disk check. Takes about 5 minutes:
+If you exit the emulator without shutting down the operating
+system, there might be a disk check at boot. Takes about 5 minutes:
 
     Starting root file system check:
     /dev/rsd0a: UNREF FILE I=391813  OWNER=0 MODE=100600
@@ -657,7 +631,7 @@ Boot output continues:
     Configuring network interfaces:.
     Adding interface aliases:.
     route: writing to routing socket: Network is unreachable
-    add net default: gateway 192.168.11.1: Network is unreachable
+    add net default: gateway 192.168.0.1: Network is unreachable
     Waiting for duplicate address detection to finish...
     Building databases: dev, utmp, utmpx, services.
     Starting syslogd.
@@ -673,7 +647,7 @@ Boot output continues:
     Starting local daemons:.
     Updating motd.
 
-At first I had SSH enabled, on first boot it generated host keys, which took almost an hour:
+If you do have SSH enabled, on first boot NetBSD generates host keys, which takes almost an hour:
 
     ssh-keygen: 1024 SHA256:o7jEPyk463sM62tU9m3QMIIQqPBWa95yIlqVayPbaW0 root@netbsd.spnw.nl (DSA)
     ssh-keygen: 521 SHA256:4SNpVX3HRzkLQ7MymTryocCoJZ518iPbb3gLiZexmwg root@netbsd.spnw.nl (ECDSA)
@@ -714,8 +688,8 @@ should now be logged in:
     netbsd# 
 
 
-Now the system is all yours to play with. This article covers package installation via
-an ISO file and some crashes I had, but if you know your way around NetBSD you can stop
+Now the system is all yours to play with. This guide also covers package installation via
+an ISO file, but if you know your way around NetBSD you can stop
 here.
 
 Some system information:
