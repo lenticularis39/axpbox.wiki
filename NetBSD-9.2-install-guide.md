@@ -9,7 +9,7 @@ how to install packages without networking available.
 Remy has a more blogpost-style guide [on his website](https://raymii.org/s/articles/NetBSD_Alpha_AXPbox.html),
 this wiki article is focused just on the installation.
 
-This guide does not cover X11 / GUI, since there is no networking available.
+This guide does not cover X11 / GUI, since there is no networking available. With networking enabled, NetBSD panics on boot. 
 No networking means that you cannot SSH into the machine and use X11 forwarding. I
 did also try the AXPbox VGA console but as you might have guessed, that
 crashed NetBSD.
@@ -746,14 +746,13 @@ You cannot undo those commands, or at least I haven't found out how.
 ### Installing packages
 
 Since we have no network, we cannot use `pkgin` or `fetch` or 
-`ftp` to download packages. A trick I used in the OpenVMS 
-install guide to install the OpenVMS license was to create 
+`ftp` to download packages. As in the OpenVMS 
+install guide we used a trick to install the OpenVMS license. we have to create 
 an ISO file on the host OS (where you run AXPbox) and mount
 that ISO file inside the virtualized OS (OpenVMS in that case),
 transferring the file that way.
 
-That trick also works with NetBSD. I'm going to show you how
-to install the `sysbench` package, because that is a simple
+That trick also works with NetBSD. We are going to install the `sysbench` package, because that is a simple
 package without dependencies. Start by creating a folder 
 for the packages:
 
@@ -826,7 +825,7 @@ Output:
 
 You can repeat this process for as many packages as you want. It becomes a
 bit more difficult when you have dependencies, as you need to manually install
-those in the correct order. This is the output I got when installing `screenfetch`:
+those in the correct order. This is the output of installing `screenfetch`:
 
     pkg_add: Warning: package `screenfetch-3.9.1' was built for a platform:
     pkg_add: NetBSD/alpha 9.0 (pkg) vs. NetBSD/alpha 9.99.88 (this host)
