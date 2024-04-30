@@ -244,7 +244,7 @@ Then the SRM has to be downloaded from the internet and saved to the path specif
 
 ```
 $ mkdir rom && cd rom
-$ wget http://80.211.96.38/s/inc/downloads/es40-srmon/cl67srmrom.exe
+$ wget http://raymii.org/s/inc/downloads/es40-srmon/cl67srmrom.exe
 $ cd ..
 ```
 
